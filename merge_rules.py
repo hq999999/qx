@@ -2,8 +2,10 @@ import urllib.request
 import re
 from pathlib import Path
 
-# 你的自有规则文件（会保留原有内容，并把下面的合并进去）
-LOCAL_FILE = Path("adti-ad.list")
+# 你的自有规则文件（只改这个文件）
+CUSTOM_FILE = Path("custom-ad.list")
+# 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
+OUTPUT_FILE = Path("adti-ad.list")
 
 # 需要整合的外部规则源
 URLS = [
@@ -15,7 +17,6 @@ URLS = [
     "https://anti-ad.net/surge.txt",
 ]
 
-# Surge/Loon -> Quantumult X 类型映射
 TYPE_MAP = {
     "DOMAIN": "HOST",
     "DOMAIN-SUFFIX": "HOST-SUFFIX",
@@ -34,7 +35,6 @@ def normalize_line(line: str, default_policy: str = "REJECT") -> str | None:
     line = line.strip()
     if not line or line.startswith(("#", ";", "//", "!")):
         return None
-    # 去掉行内注释
     line = re.split(r"\s+#|\s+//", line)[0].strip()
     parts = [p.strip() for p in line.split(",")]
     if len(parts) < 2:
@@ -49,7 +49,6 @@ def normalize_line(line: str, default_policy: str = "REJECT") -> str | None:
     if not value:
         return None
 
-    # 统一策略为 REJECT，保留 no-resolve 等附加参数（如有）
     if len(parts) >= 3 and parts[2].lower() in ("no-resolve",):
         return f"{qx_type}, {value}, {default_policy}, {parts[2].lower()}"
     return f"{qx_type}, {value}, {default_policy}"
@@ -61,17 +60,19 @@ def fetch_text(url: str) -> str:
 
 def main():
     seen = set()
-    rules = []
+    custom_lines = []
 
-    # 1. 先读取你原有的 adti-ad.list（保证自有规则排在最前面、优先保留）
-    if LOCAL_FILE.exists():
-        for line in LOCAL_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+    # 1. 原样保留 custom-ad.list（注释和你的自定义策略都不会丢）
+    if CUSTOM_FILE.exists():
+        raw_lines = CUSTOM_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()
+        custom_lines = raw_lines
+        for line in raw_lines:
             norm = normalize_line(line)
-            if norm and norm not in seen:
+            if norm:
                 seen.add(norm)
-                rules.append(norm)
 
-    # 2. 拉取并合并所有外部规则
+    # 2. 拉取并去重外部规则
+    external_rules = []
     for url in URLS:
         print(f"Fetching: {url}")
         try:
@@ -80,19 +81,20 @@ def main():
                 norm = normalize_line(line)
                 if norm and norm not in seen:
                     seen.add(norm)
-                    rules.append(norm)
+                    external_rules.append(norm)
         except Exception as e:
             print(f"Failed {url}: {e}")
 
-    # 3. 排序写入（方便 diff 和维护）
-    rules.sort()
+    external_rules.sort()
+
     header = [
         "# Merged AdBlock Rules for Quantumult X",
-        f"# Total rules: {len(rules)}",
+        f"# Custom lines: {len(custom_lines)} | External unique rules: {len(external_rules)}",
         "",
     ]
-    LOCAL_FILE.write_text("\n".join(header + rules) + "\n", encoding="utf-8")
-    print(f"Done! Total unique rules: {len(rules)}")
+    divider = ["", "# === 以下为自动合并的外部规则 ===", ""]
+    OUTPUT_FILE.write_text("\n".join(header + custom_lines + divider + external_rules) + "\n", encoding="utf-8")
+    print(f"Done! External unique rules: {len(external_rules)}")
 
 if __name__ == "__main__":
     main()
