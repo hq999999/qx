@@ -1,0 +1,4 @@
+# === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
+# 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
+
+# 穿山甲 / 字节系广告常见补充
