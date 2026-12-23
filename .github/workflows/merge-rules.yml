@@ -1,0 +1,36 @@
+name: Merge AdBlock Rules
+
+on:
+  schedule:
+    - cron: "0 20 * * *" # 每天北京时间 04:00 自动跑一次
+  workflow_dispatch:      # 支持手动点击立即运行
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run merge script
+        run: python merge_rules.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet adti-ad.list; then
+            echo "No changes to commit."
+          else
+            git add adti-ad.list
+            git commit -m "chore: update merged adti-ad.list"
+            git push
+          fi
