@@ -3,9 +3,9 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-# 你的自有规则文件（只改这个文件；重复行会被原地注释掉，不会删除）
+# 你的自有规则文件（只改这个文件；与外部重复的行会在输出中注释掉，不删除）
 CUSTOM_FILE = Path("custom-ad.list")
-# 白名单文件（命中这里的规则会在合并外部源时剔除）
+# 白名单文件（命中这里的规则会在合并外部源时剔除，不走 REJECT）
 ALLOW_FILE = Path("allow.list")
 # 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
 OUTPUT_FILE = Path("adti-ad.list")
@@ -36,7 +36,7 @@ TYPE_MAP = {
 
 
 def parse_rule_key(line: str) -> tuple[str, str] | None:
-    """提取 (规范化类型, 值) 用于跨源判重；无法解析的注释/空行返回 None。"""
+    """提取 (规范化类型, 值) 用于判重与白名单匹配；注释/空行返回 None。"""
     s = line.strip()
     if not s or s.startswith(("#", ";", "//", "!")):
         return None
@@ -80,7 +80,7 @@ def source_label(url: str) -> str:
 
 
 def main():
-    # 1. 先拉取并汇总所有外部规则（记录 key -> 来源标签，以及去重后的输出行）
+    # 1. 先拉取并汇总所有外部规则
     external_sources: dict[tuple[str, str], str] = {}
     external_lines_map: dict[tuple[str, str], str] = {}
 
@@ -98,7 +98,17 @@ def main():
         except Exception as e:
             print(f"Failed {url}: {e}")
 
-    # 2. 扫描自有规则：与外部规则重复则原地注释（保留原行，不删除）
+    # 2. 读取白名单，剔除外部规则中的对应项
+    allowed_count = 0
+    if ALLOW_FILE.exists():
+        for line in ALLOW_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            key = parse_rule_key(line)
+            if key and key in external_lines_map:
+                del external_lines_map[key]
+                external_sources.pop(key, None)
+                allowed_count += 1
+
+    # 3. 扫描自有规则：与外部规则重复则原地注释（保留原行，不删除）
     custom_output_lines: list[str] = []
     dup_count = 0
     active_custom_count = 0
@@ -117,15 +127,15 @@ def main():
                     active_custom_count += 1
                 custom_output_lines.append(line)
 
-        # 如果你想把“已注释掉的重复标记”也写回 custom-ad.list 方便直接删，取消下面 3 行注释：
-        # CUSTOM_FILE.write_text("\n".join(custom_output_lines) + "\n", encoding="utf-8")
-
-    # 3. 外部规则排序输出（不再重复输出已被自有规则注释掉的那部分，避免双重生效）
+    # 4. 外部规则排序输出
     external_sorted = [external_lines_map[k] for k in sorted(external_lines_map.keys())]
 
     header = [
         "# Merged AdBlock Rules for Quantumult X",
-        f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} | External unique: {len(external_sorted)}",
+        (
+            f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} "
+            f"| Whitelist removed: {allowed_count} | External unique: {len(external_sorted)}"
+        ),
         "",
     ]
     divider = [
@@ -139,7 +149,8 @@ def main():
     )
     print(
         f"Done! Active custom: {active_custom_count}, "
-        f"Dup-commented: {dup_count}, External: {len(external_sorted)}"
+        f"Dup-commented: {dup_count}, Whitelist removed: {allowed_count}, "
+        f"External: {len(external_sorted)}"
     )
 
 
