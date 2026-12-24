@@ -1,5 +1,5 @@
 # Merged AdBlock Rules for Quantumult X
-# Custom active: 22 | Custom dup-commented: 47 | Whitelist removed: 0 | External unique: 397177
+# Custom active: 23 | Custom dup-commented: 47 | Whitelist removed: 0 | External unique: 397177
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
 # 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
@@ -14,9 +14,9 @@
 #红果游戏广告
 HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
 HOST-WILDCARD,*-lq.fqnovel.com,REJECT
-
-HOST-SUFFIX, dailygn.com, REJECT
-HOST-KEYWORD, mgsdk, REJECT
+HOST,i-lq.snssdk.com,REJECT
+HOST-SUFFIX,dailygn.com,REJECT
+HOST-KEYWORD,mgsdk,REJECT
 
 # ==================== 360 / 借贷 ====================
 
