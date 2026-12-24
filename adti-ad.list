@@ -1,5 +1,5 @@
 # Merged AdBlock Rules for Quantumult X
-# Custom active: 20 | Custom dup-commented: 47 | External unique: 397177
+# Custom active: 20 | Custom dup-commented: 47 | Whitelist removed: 0 | External unique: 397177
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
 # 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
