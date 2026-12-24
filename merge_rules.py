@@ -9,6 +9,11 @@ CUSTOM_FILE = Path("custom-ad.list")
 ALLOW_FILE = Path("allow.list")
 # 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
 OUTPUT_FILE = Path("adti-ad.list")
+# 规则溯源对照表（方便排查某条规则来自哪些外部源、是否多源重复）
+SOURCE_MAP_FILE = Path("rule-sources.txt")
+
+# 是否在 adti-ad.list 每条外部规则后附带来源注释（若某版 QX 解析报错可改 False）
+INLINE_SOURCE_COMMENT = True
 
 # 需要整合的外部规则源
 URLS = [
@@ -76,13 +81,14 @@ def fetch_text(url: str) -> str:
 
 def source_label(url: str) -> str:
     host = urlparse(url).netloc
-    path_tail = url.rstrip("/").split("/")[-1]
+    path_tail = url.rstrip("/").split("/")[-1] or "index"
     return f"{host}/{path_tail}"
 
 
 def main():
-    # 1. 先拉取并汇总所有外部规则
-    external_sources: dict[tuple[str, str], str] = {}
+    # 1. 拉取外部规则：记录首个采用源 + 命中的所有外部源
+    primary_source: dict[tuple[str, str], str] = {}
+    all_sources: dict[tuple[str, str], list[str]] = {}
     external_lines_map: dict[tuple[str, str], str] = {}
 
     for url in URLS:
@@ -93,21 +99,29 @@ def main():
             for line in text.splitlines():
                 key = parse_rule_key(line)
                 norm = normalize_for_output(line)
-                if key and norm and key not in external_sources:
-                    external_sources[key] = label
+                if not key or not norm:
+                    continue
+
+                src_list = all_sources.setdefault(key, [])
+                if label not in src_list:
+                    src_list.append(label)
+
+                if key not in primary_source:
+                    primary_source[key] = label
                     external_lines_map[key] = norm
         except Exception as e:
             print(f"Failed {url}: {e}")
 
-    # 2. 读取白名单，剔除外部规则中的对应项
-    allowed_count = 0
+    # 2. 读取白名单，剔除外部规则中的对应项（并记录被剔除规则的来源）
+    allowed_records: list[str] = []
     if ALLOW_FILE.exists():
         for line in ALLOW_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
             key = parse_rule_key(line)
             if key and key in external_lines_map:
+                srcs = ", ".join(all_sources.get(key, []))
+                allowed_records.append(f"{key[0]}, {key[1]}  <=  [{srcs}]")
                 del external_lines_map[key]
-                external_sources.pop(key, None)
-                allowed_count += 1
+                primary_source.pop(key, None)
 
     # 3. 扫描自有规则：与外部规则重复则原地注释（保留原行，不删除）
     custom_output_lines: list[str] = []
@@ -118,24 +132,38 @@ def main():
         raw_lines = CUSTOM_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()
         for line in raw_lines:
             key = parse_rule_key(line)
-            if key and key in external_sources:
+            if key and key in primary_source:
                 dup_count += 1
-                custom_output_lines.append(
-                    f"# [DUP -> {external_sources[key]}] {line}"
-                )
+                srcs = ", ".join(all_sources.get(key, [primary_source[key]]))
+                custom_output_lines.append(f"# [DUP -> {srcs}] {line}")
             else:
                 if key:
                     active_custom_count += 1
                 custom_output_lines.append(line)
 
-    # 4. 外部规则排序输出
-    external_sorted = [external_lines_map[k] for k in sorted(external_lines_map.keys())]
+    # 4. 排序输出 adti-ad.list 与 rule-sources.txt
+    sorted_keys = sorted(external_lines_map.keys())
+    external_sorted: list[str] = []
+    source_map_lines: list[str] = [
+        "# Rule Source Index (primary | all matched external sources)",
+        "",
+    ]
+
+    for k in sorted_keys:
+        rule_str = external_lines_map[k]
+        srcs = all_sources.get(k, [primary_source.get(k, "unknown")])
+        primary = srcs[0]
+        if INLINE_SOURCE_COMMENT:
+            external_sorted.append(f"{rule_str}  # src: {primary}")
+        else:
+            external_sorted.append(rule_str)
+        source_map_lines.append(f"{rule_str}  |  primary={primary}  |  all={', '.join(srcs)}")
 
     header = [
         "# Merged AdBlock Rules for Quantumult X",
         (
             f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} "
-            f"| Whitelist removed: {allowed_count} | External unique: {len(external_sorted)}"
+            f"| Whitelist removed: {len(allowed_records)} | External unique: {len(external_sorted)}"
         ),
         "",
     ]
@@ -148,9 +176,14 @@ def main():
         "\n".join(header + custom_output_lines + divider + external_sorted) + "\n",
         encoding="utf-8",
     )
+
+    if allowed_records:
+        source_map_lines.extend(["", "# === Whitelist Removed ===", *allowed_records])
+    SOURCE_MAP_FILE.write_text("\n".join(source_map_lines) + "\n", encoding="utf-8")
+
     print(
         f"Done! Active custom: {active_custom_count}, "
-        f"Dup-commented: {dup_count}, Whitelist removed: {allowed_count}, "
+        f"Dup-commented: {dup_count}, Whitelist removed: {len(allowed_records)}, "
         f"External: {len(external_sorted)}"
     )
 
