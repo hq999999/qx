@@ -18,6 +18,7 @@ URLS = [
     "https://yfamilys.com/rule/AntiAD.list",
     "https://raw.githubusercontent.com/217heidai/adblockfilters/refs/heads/main/rules/adblockloon.list",
     "https://anti-ad.net/surge.txt",
+    "https://yfamilys.com/rewrite/adultraplus.conf",
 ]
 
 TYPE_MAP = {
