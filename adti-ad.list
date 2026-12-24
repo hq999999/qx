@@ -12,7 +12,9 @@
 # ============================================================
 # 2026-11-25号 测试
 #红果游戏广告
-HOST-KEYWORD,lq.zijieapi.com,REJECT
+HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
+
+
 HOST-SUFFIX, dailygn.com, REJECT
 HOST-KEYWORD, mgsdk, REJECT
 
