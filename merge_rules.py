@@ -7,13 +7,10 @@ from urllib.parse import urlparse
 CUSTOM_FILE = Path("custom-ad.list")
 # 白名单文件（命中这里的规则会在合并外部源时剔除，不走 REJECT）
 ALLOW_FILE = Path("allow.list")
-# 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
+# 自动生成的合并产物（给 Quantumult X 订阅用，保持纯规则行，不带行尾注释）
 OUTPUT_FILE = Path("adti-ad.list")
-# 规则溯源对照表（方便排查某条规则来自哪些外部源、是否多源重复）
+# 独立溯源表（排查误杀/来源时查这个文件，不参与 Quantumult X 订阅解析）
 SOURCE_MAP_FILE = Path("rule-sources.txt")
-
-# 是否在 adti-ad.list 每条外部规则后附带来源注释（若某版 QX 解析报错可改 False）
-INLINE_SOURCE_COMMENT = True
 
 # 需要整合的外部规则源
 URLS = [
@@ -86,11 +83,11 @@ def source_label(url: str) -> str:
 
 
 def main():
-    # 1. 拉取外部规则：记录首个采用源 + 命中的所有外部源
     primary_source: dict[tuple[str, str], str] = {}
     all_sources: dict[tuple[str, str], list[str]] = {}
     external_lines_map: dict[tuple[str, str], str] = {}
 
+    # 1. 拉取外部规则并记录来源
     for url in URLS:
         label = source_label(url)
         print(f"Fetching: {url}")
@@ -112,7 +109,7 @@ def main():
         except Exception as e:
             print(f"Failed {url}: {e}")
 
-    # 2. 读取白名单，剔除外部规则中的对应项（并记录被剔除规则的来源）
+    # 2. 白名单剔除外部规则
     allowed_records: list[str] = []
     if ALLOW_FILE.exists():
         for line in ALLOW_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -123,7 +120,7 @@ def main():
                 del external_lines_map[key]
                 primary_source.pop(key, None)
 
-    # 3. 扫描自有规则：与外部规则重复则原地注释（保留原行，不删除）
+    # 3. 扫描自有规则，重复项原地注释（不删除）
     custom_output_lines: list[str] = []
     dup_count = 0
     active_custom_count = 0
@@ -141,11 +138,11 @@ def main():
                     active_custom_count += 1
                 custom_output_lines.append(line)
 
-    # 4. 排序输出 adti-ad.list 与 rule-sources.txt
+    # 4. 生成纯规则 adti-ad.list 与独立溯源表 rule-sources.txt
     sorted_keys = sorted(external_lines_map.keys())
     external_sorted: list[str] = []
     source_map_lines: list[str] = [
-        "# Rule Source Index (primary | all matched external sources)",
+        "# Rule Source Index (rule | primary | all)",
         "",
     ]
 
@@ -153,11 +150,10 @@ def main():
         rule_str = external_lines_map[k]
         srcs = all_sources.get(k, [primary_source.get(k, "unknown")])
         primary = srcs[0]
-        if INLINE_SOURCE_COMMENT:
-            external_sorted.append(f"{rule_str}  # src: {primary}")
-        else:
-            external_sorted.append(rule_str)
-        source_map_lines.append(f"{rule_str}  |  primary={primary}  |  all={', '.join(srcs)}")
+        external_sorted.append(rule_str)
+        source_map_lines.append(
+            f"{rule_str}  |  primary={primary}  |  all={', '.join(srcs)}"
+        )
 
     header = [
         "# Merged AdBlock Rules for Quantumult X",
