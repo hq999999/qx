@@ -32,10 +32,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet adti-ad.list; then
+          git add -f adti-ad.list rule-sources.txt
+          if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git add adti-ad.list
-            git commit -m "chore: update merged adti-ad.list"
+            git commit -m "chore: update merged adti-ad.list and rule-sources.txt"
             git push
           fi
