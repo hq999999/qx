@@ -1,8 +1,9 @@
-import urllib.request
 import re
+import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
-# 你的自有规则文件（只改这个文件）
+# 你的自有规则文件（只改这个文件；重复行会被原地注释掉，不会删除）
 CUSTOM_FILE = Path("custom-ad.list")
 # 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
 OUTPUT_FILE = Path("adti-ad.list")
@@ -31,12 +32,14 @@ TYPE_MAP = {
     "IP6-CIDR": "IP6-CIDR",
 }
 
-def normalize_line(line: str, default_policy: str = "REJECT") -> str | None:
-    line = line.strip()
-    if not line or line.startswith(("#", ";", "//", "!")):
+
+def parse_rule_key(line: str) -> tuple[str, str] | None:
+    """提取 (规范化类型, 值) 用于跨源判重；无法解析的注释/空行返回 None。"""
+    s = line.strip()
+    if not s or s.startswith(("#", ";", "//", "!")):
         return None
-    line = re.split(r"\s+#|\s+//", line)[0].strip()
-    parts = [p.strip() for p in line.split(",")]
+    s = re.split(r"\s+#|\s+//", s)[0].strip()
+    parts = [p.strip() for p in s.split(",")]
     if len(parts) < 2:
         return None
 
@@ -44,57 +47,99 @@ def normalize_line(line: str, default_policy: str = "REJECT") -> str | None:
     if rule_type not in TYPE_MAP:
         return None
 
-    qx_type = TYPE_MAP[rule_type]
     value = parts[1].lower()
     if not value:
         return None
+    return (TYPE_MAP[rule_type], value)
 
-    if len(parts) >= 3 and parts[2].lower() in ("no-resolve",):
-        return f"{qx_type}, {value}, {default_policy}, {parts[2].lower()}"
+
+def normalize_for_output(line: str, default_policy: str = "REJECT") -> str | None:
+    key = parse_rule_key(line)
+    if not key:
+        return None
+    qx_type, value = key
+    s = re.split(r"\s+#|\s+//", line.strip())[0].strip()
+    parts = [p.strip() for p in s.split(",")]
+    if len(parts) >= 3 and parts[2].lower() == "no-resolve":
+        return f"{qx_type}, {value}, {default_policy}, no-resolve"
     return f"{qx_type}, {value}, {default_policy}"
+
 
 def fetch_text(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
+
+def source_label(url: str) -> str:
+    host = urlparse(url).netloc
+    path_tail = url.rstrip("/").split("/")[-1]
+    return f"{host}/{path_tail}"
+
+
 def main():
-    seen = set()
-    custom_lines = []
+    # 1. 先拉取并汇总所有外部规则（记录 key -> 来源标签，以及去重后的输出行）
+    external_sources: dict[tuple[str, str], str] = {}
+    external_lines_map: dict[tuple[str, str], str] = {}
 
-    # 1. 原样保留 custom-ad.list（注释和你的自定义策略都不会丢）
-    if CUSTOM_FILE.exists():
-        raw_lines = CUSTOM_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()
-        custom_lines = raw_lines
-        for line in raw_lines:
-            norm = normalize_line(line)
-            if norm:
-                seen.add(norm)
-
-    # 2. 拉取并去重外部规则
-    external_rules = []
     for url in URLS:
+        label = source_label(url)
         print(f"Fetching: {url}")
         try:
             text = fetch_text(url)
             for line in text.splitlines():
-                norm = normalize_line(line)
-                if norm and norm not in seen:
-                    seen.add(norm)
-                    external_rules.append(norm)
+                key = parse_rule_key(line)
+                norm = normalize_for_output(line)
+                if key and norm and key not in external_sources:
+                    external_sources[key] = label
+                    external_lines_map[key] = norm
         except Exception as e:
             print(f"Failed {url}: {e}")
 
-    external_rules.sort()
+    # 2. 扫描自有规则：与外部规则重复则原地注释（保留原行，不删除）
+    custom_output_lines: list[str] = []
+    dup_count = 0
+    active_custom_count = 0
+
+    if CUSTOM_FILE.exists():
+        raw_lines = CUSTOM_FILE.read_text(encoding="utf-8", errors="ignore").splitlines()
+        for line in raw_lines:
+            key = parse_rule_key(line)
+            if key and key in external_sources:
+                dup_count += 1
+                custom_output_lines.append(
+                    f"# [DUP -> {external_sources[key]}] {line}"
+                )
+            else:
+                if key:
+                    active_custom_count += 1
+                custom_output_lines.append(line)
+
+        # 如果你想把“已注释掉的重复标记”也写回 custom-ad.list 方便直接删，取消下面 3 行注释：
+        # CUSTOM_FILE.write_text("\n".join(custom_output_lines) + "\n", encoding="utf-8")
+
+    # 3. 外部规则排序输出（不再重复输出已被自有规则注释掉的那部分，避免双重生效）
+    external_sorted = [external_lines_map[k] for k in sorted(external_lines_map.keys())]
 
     header = [
         "# Merged AdBlock Rules for Quantumult X",
-        f"# Custom lines: {len(custom_lines)} | External unique rules: {len(external_rules)}",
+        f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} | External unique: {len(external_sorted)}",
         "",
     ]
-    divider = ["", "# === 以下为自动合并的外部规则 ===", ""]
-    OUTPUT_FILE.write_text("\n".join(header + custom_lines + divider + external_rules) + "\n", encoding="utf-8")
-    print(f"Done! External unique rules: {len(external_rules)}")
+    divider = [
+        "",
+        "# === 以下为自动合并的外部规则（自有规则中与下列重复的行已在上方注释） ===",
+        "",
+    ]
+    OUTPUT_FILE.write_text(
+        "\n".join(header + custom_output_lines + divider + external_sorted) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Done! Active custom: {active_custom_count}, "
+        f"Dup-commented: {dup_count}, External: {len(external_sorted)}"
+    )
+
 
 if __name__ == "__main__":
     main()
