@@ -1,5 +1,5 @@
 # Merged AdBlock Rules for Quantumult X
-# Custom lines: 141 | External unique rules: 397130
+# Custom active: 20 | Custom dup-commented: 47 | External unique: 397177
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
 # 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
@@ -17,15 +17,15 @@ HOST-KEYWORD, mgsdk, REJECT
 
 # ==================== 360 / 借贷 ====================
 
-HOST-SUFFIX,daikuan.360.cn,REJECT
-HOST-SUFFIX,jinrong.360.cn,REJECT
-HOST-SUFFIX,xjietiao.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,daikuan.360.cn,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,jinrong.360.cn,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,xjietiao.com,REJECT
 
 
 # ==================== 小说 / 视频广告 ====================
 
-HOST-SUFFIX,ad.qznovelvod.com,REJECT
-HOST-SUFFIX,ad-sign.byteimg.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.qznovelvod.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad-sign.byteimg.com,REJECT
 
 # 图片资源域名，暂不拦截
 # HOST-SUFFIX,fqnovelpic.com,REJECT
@@ -46,77 +46,77 @@ HOST-SUFFIX,log.redfruitdrama.com,REJECT
 
 # ==================== 字节 / 穿山甲 / 今日头条 ====================
 
-HOST-SUFFIX,vas-lf-x.snssdk.com,REJECT
-HOST-SUFFIX,log.snssdk.com,REJECT
-HOST-SUFFIX,mon.snssdk.com,REJECT
-HOST-SUFFIX,i.snssdk.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,vas-lf-x.snssdk.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,log.snssdk.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,mon.snssdk.com,REJECT
+# [DUP -> raw.githubusercontent.com/adblockloon.list] HOST-SUFFIX,i.snssdk.com,REJECT
 HOST,frontier-aweme.snssdk.com,REJECT
 
-HOST-SUFFIX,pglstatp-toutiao.com,REJECT
-HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-HOST-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,pglstatp-toutiao.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+# [DUP -> raw.githubusercontent.com/quantumultx-rules.txt] HOST-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
 
-HOST-SUFFIX,ad.toutiao.com,REJECT
-HOST-SUFFIX,ad.bytedance.com,REJECT
-HOST-SUFFIX,track.toutiaoapi.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.toutiao.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.bytedance.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,track.toutiaoapi.com,REJECT
 
-HOST-SUFFIX,oceanengine.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,oceanengine.com,REJECT
 HOST-SUFFIX,ad.oceanengine.com,REJECT
 
 
 # ==================== 快手广告 SDK ====================
 
-HOST-SUFFIX,gdfp.kuaishou.com,REJECT
-HOST-SUFFIX,log-sdk.gifshow.com,REJECT
-HOST-SUFFIX,ad.partner.gifshow.com,REJECT
-HOST-SUFFIX,api.e.kuaishou.com,REJECT
-HOST-SUFFIX,ad.kuaishou.com,REJECT
-HOST-SUFFIX,adweb.kuaishou.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,gdfp.kuaishou.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,log-sdk.gifshow.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.partner.gifshow.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,api.e.kuaishou.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.kuaishou.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adweb.kuaishou.com,REJECT
 
 
 # ==================== 腾讯广告 / 广点通 ====================
 
-HOST-SUFFIX,ad.qq.com,REJECT
-HOST-SUFFIX,adstats.tencentmusic.com,REJECT
-HOST-SUFFIX,tracking.qq.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.qq.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adstats.tencentmusic.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,tracking.qq.com,REJECT
 HOST-SUFFIX,sdkconfig.qq.com,REJECT
-HOST-SUFFIX,e.qq.com,REJECT
-HOST-SUFFIX,gdt.qq.com,REJECT
-HOST-SUFFIX,adsmind.gdtimg.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,e.qq.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,gdt.qq.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adsmind.gdtimg.com,REJECT
 
 
 # ==================== 百度广告 / 百度联盟 ====================
 
-HOST-SUFFIX,adx.baidu.com,REJECT
-HOST-SUFFIX,mobads.baidu.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adx.baidu.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,mobads.baidu.com,REJECT
 HOST-SUFFIX,wn.pos.baidu.com,REJECT
-HOST-SUFFIX,cpro.baidu.com,REJECT
-HOST-SUFFIX,pos.baidu.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,cpro.baidu.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,pos.baidu.com,REJECT
 
 
 # ==================== 阿里妈妈 / 友盟 ====================
 
-HOST-SUFFIX,umeng.com,REJECT
-HOST-SUFFIX,umtrack.com,REJECT
-HOST-SUFFIX,umeng.co,REJECT
-HOST-SUFFIX,umengcloud.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,umeng.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,umtrack.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,umeng.co,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,umengcloud.com,REJECT
 
-HOST-SUFFIX,tanx.com,REJECT
-HOST-SUFFIX,alimama.com,REJECT
-HOST-SUFFIX,mmstat.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,tanx.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,alimama.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,mmstat.com,REJECT
 
 
 # ==================== 第三方分析 / 埋点 ====================
 
-HOST-SUFFIX,bugly.qq.com,REJECT
-HOST-SUFFIX,app-measurement.com,REJECT
+# [DUP -> raw.githubusercontent.com/adblockloon.list] HOST-SUFFIX,bugly.qq.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,app-measurement.com,REJECT
 
 
 # ==================== 海外广告网络 ====================
 
-HOST-SUFFIX,doubleclick.net,REJECT
-HOST-SUFFIX,googlesyndication.com,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,doubleclick.net,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,googlesyndication.com,REJECT
 
 
 # ==================== CDN / 广告分发 ====================
@@ -126,9 +126,9 @@ HOST-SUFFIX,v.smtcdns.com,REJECT
 
 # ==================== 通用广告关键词 ====================
 
-HOST-KEYWORD,adservice,REJECT
-HOST-KEYWORD,adsdk,REJECT
-HOST-KEYWORD,adtrack,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-KEYWORD,adservice,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-KEYWORD,adsdk,REJECT
+# [DUP -> raw.githubusercontent.com/ban.list] HOST-KEYWORD,adtrack,REJECT
 
 
 # ==================== 红果短剧核心服务放行 ====================
@@ -143,7 +143,7 @@ HOST-SUFFIX,play.redfruitdrama.com,DIRECT
 # END
 # ============================================================
 
-# === 以下为自动合并的外部规则 ===
+# === 以下为自动合并的外部规则（自有规则中与下列重复的行已在上方注释） ===
 
 HOST, *.diwodiwo.xyz, REJECT
 HOST, *.exaapi.com, REJECT
@@ -121964,6 +121964,9 @@ HOST, zzyqkeniw.com, REJECT
 HOST, zzzjvqzzlarvb.top, REJECT
 HOST, zzzmjfixezere.site, REJECT
 HOST, zzzmxvoxooaat.site, REJECT
+HOST-KEYWORD, adsdk, REJECT
+HOST-KEYWORD, adservice, REJECT
+HOST-KEYWORD, adtrack, REJECT
 HOST-SUFFIX, 0-02.net, REJECT
 HOST-SUFFIX, 0-btc.com, REJECT
 HOST-SUFFIX, 0-energy.com, REJECT
@@ -132108,6 +132111,7 @@ HOST-SUFFIX, ad-serving.de, REJECT
 HOST-SUFFIX, ad-serving.iocreate.cloud, REJECT
 HOST-SUFFIX, ad-shield.cc, REJECT
 HOST-SUFFIX, ad-shield.io, REJECT
+HOST-SUFFIX, ad-sign.byteimg.com, REJECT
 HOST-SUFFIX, ad-space.net, REJECT
 HOST-SUFFIX, ad-splash-tracking.hktvmall.com, REJECT
 HOST-SUFFIX, ad-splash.hktvmall.com, REJECT
@@ -132279,6 +132283,7 @@ HOST-SUFFIX, ad.browser.qq.com, REJECT
 HOST-SUFFIX, ad.bsmartad.net, REJECT
 HOST-SUFFIX, ad.bwton.com, REJECT
 HOST-SUFFIX, ad.byfuh.com, REJECT
+HOST-SUFFIX, ad.bytedance.com, REJECT
 HOST-SUFFIX, ad.c-web.it, REJECT
 HOST-SUFFIX, ad.c.ximalaya.com, REJECT
 HOST-SUFFIX, ad.c4.ximalaya.com, REJECT
@@ -132553,6 +132558,7 @@ HOST-SUFFIX, ad.klix.app, REJECT
 HOST-SUFFIX, ad.kmib.co.kr, REJECT
 HOST-SUFFIX, ad.koreadaily.com, REJECT
 HOST-SUFFIX, ad.krutilka.ru, REJECT
+HOST-SUFFIX, ad.kuaishou.com, REJECT
 HOST-SUFFIX, ad.kubico.com, REJECT
 HOST-SUFFIX, ad.kubiserves.icu, REJECT
 HOST-SUFFIX, ad.kuttoai.com, REJECT
@@ -132678,6 +132684,7 @@ HOST-SUFFIX, ad.pandora.tv, REJECT
 HOST-SUFFIX, ad.parkvv.com, REJECT
 HOST-SUFFIX, ad.parom.hu, REJECT
 HOST-SUFFIX, ad.particlenews.com, REJECT
+HOST-SUFFIX, ad.partner.gifshow.com, REJECT
 HOST-SUFFIX, ad.passport.weibo.cn, REJECT
 HOST-SUFFIX, ad.pchome.com.tw, REJECT
 HOST-SUFFIX, ad.pecsinapilap.hu, REJECT
@@ -132716,6 +132723,7 @@ HOST-SUFFIX, ad.qero-srv.de, REJECT
 HOST-SUFFIX, ad.qianfanyun.com, REJECT
 HOST-SUFFIX, ad.qingting.fm, REJECT
 HOST-SUFFIX, ad.qn.img-space.com, REJECT
+HOST-SUFFIX, ad.qq.com, REJECT
 HOST-SUFFIX, ad.qtfm.cn, REJECT
 HOST-SUFFIX, ad.queryly.com, REJECT
 HOST-SUFFIX, ad.qun.qq.com, REJECT
@@ -132723,6 +132731,7 @@ HOST-SUFFIX, ad.quwin.cn, REJECT
 HOST-SUFFIX, ad.qv-eherkenning.nl, REJECT
 HOST-SUFFIX, ad.qyer.com, REJECT
 HOST-SUFFIX, ad.qzin.jp, REJECT
+HOST-SUFFIX, ad.qznovelvod.com, REJECT
 HOST-SUFFIX, ad.rajasimo89.live, REJECT
 HOST-SUFFIX, ad.rarure.com, REJECT
 HOST-SUFFIX, ad.reachppc.com, REJECT
@@ -132809,6 +132818,7 @@ HOST-SUFFIX, ad.tjserv.media, REJECT
 HOST-SUFFIX, ad.tjtune.com, REJECT
 HOST-SUFFIX, ad.tokinprivacy.io, REJECT
 HOST-SUFFIX, ad.tophost.it, REJECT
+HOST-SUFFIX, ad.toutiao.com, REJECT
 HOST-SUFFIX, ad.tpmn.co.kr, REJECT
 HOST-SUFFIX, ad.track1v.com, REJECT
 HOST-SUFFIX, ad.trackedblds.com, REJECT
@@ -137488,6 +137498,7 @@ HOST-SUFFIX, adsmediator.com, REJECT
 HOST-SUFFIX, adsmedium001.pl, REJECT
 HOST-SUFFIX, adsmg.fanfox.net, REJECT
 HOST-SUFFIX, adsmind.apdcdn.tc.qq.com, REJECT
+HOST-SUFFIX, adsmind.gdtimg.com, REJECT
 HOST-SUFFIX, adsmind.gdtimg.com.tcdn.qq.com, REJECT
 HOST-SUFFIX, adsmind.ugdtimg.com.tcdn.qq.com, REJECT
 HOST-SUFFIX, adsmis.duxiaoman.com, REJECT
@@ -137617,6 +137628,7 @@ HOST-SUFFIX, adstatic.kozoom.com, REJECT
 HOST-SUFFIX, adstatic.zhihu.com, REJECT
 HOST-SUFFIX, adstatistics.av380.net, REJECT
 HOST-SUFFIX, adstats.fastadsonline.com, REJECT
+HOST-SUFFIX, adstats.tencentmusic.com, REJECT
 HOST-SUFFIX, adstattrack.com, REJECT
 HOST-SUFFIX, adstean.com, REJECT
 HOST-SUFFIX, adster.tech, REJECT
@@ -138398,6 +138410,7 @@ HOST-SUFFIX, adway.org, REJECT
 HOST-SUFFIX, adways.com, REJECT
 HOST-SUFFIX, adwbs.ximalaya.com, REJECT
 HOST-SUFFIX, adwcleaner.programmesetjeux.com, REJECT
+HOST-SUFFIX, adweb.kuaishou.com, REJECT
 HOST-SUFFIX, adwebone.com, REJECT
 HOST-SUFFIX, adwebster.com, REJECT
 HOST-SUFFIX, adwell.app, REJECT
@@ -138481,6 +138494,7 @@ HOST-SUFFIX, adx.ameba.jp, REJECT
 HOST-SUFFIX, adx.apicgate.com, REJECT
 HOST-SUFFIX, adx.apiok.net, REJECT
 HOST-SUFFIX, adx.appsdk.com.cn, REJECT
+HOST-SUFFIX, adx.baidu.com, REJECT
 HOST-SUFFIX, adx.baolongan.vn, REJECT
 HOST-SUFFIX, adx.bid, REJECT
 HOST-SUFFIX, adx.bytedance.com, REJECT
@@ -141181,6 +141195,7 @@ HOST-SUFFIX, alikebale.com, REJECT
 HOST-SUFFIX, alikeunskilful.com, REJECT
 HOST-SUFFIX, alimama.alicdn.com, REJECT
 HOST-SUFFIX, alimama.cn, REJECT
+HOST-SUFFIX, alimama.com, REJECT
 HOST-SUFFIX, alimelog.taobao.com, REJECT
 HOST-SUFFIX, alimentashtray.click, REJECT
 HOST-SUFFIX, alimonyhow.com, REJECT
@@ -149415,6 +149430,7 @@ HOST-SUFFIX, api-abtest-cdn.learnings.ai, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao-b.com.bytedns1.com, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao-b.com.queniuyk.com, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao-b.com.w.cdngslb.com, REJECT
+HOST-SUFFIX, api-access.pangolin-sdk-toutiao.com, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao.com.bytedns1.com, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao.com.queniuyk.com, REJECT
 HOST-SUFFIX, api-access.pangolin-sdk-toutiao.com.w.cdngslb.com, REJECT
@@ -150017,6 +150033,7 @@ HOST-SUFFIX, api.e-cg.cn, REJECT
 HOST-SUFFIX, api.e-pfg.ca, REJECT
 HOST-SUFFIX, api.e-toys.cn, REJECT
 HOST-SUFFIX, api.e.boohoo.com, REJECT
+HOST-SUFFIX, api.e.kuaishou.com, REJECT
 HOST-SUFFIX, api.e.next.co.uk, REJECT
 HOST-SUFFIX, api.e.nextdirect.com, REJECT
 HOST-SUFFIX, api.e.oasisfashion.com, REJECT
@@ -151216,6 +151233,7 @@ HOST-SUFFIX, app-log.dewu.com, REJECT
 HOST-SUFFIX, app-matomo-prd-weu1-app.azurewebsites.net, REJECT
 HOST-SUFFIX, app-md.top, REJECT
 HOST-SUFFIX, app-measurement-cn.com, REJECT
+HOST-SUFFIX, app-measurement.com, REJECT
 HOST-SUFFIX, app-metrics.mcmakler.de, REJECT
 HOST-SUFFIX, app-momentum.com, REJECT
 HOST-SUFFIX, app-monitor.ele.me, REJECT
@@ -163570,6 +163588,7 @@ HOST-SUFFIX, bugly.chujingapp.com, REJECT
 HOST-SUFFIX, bugly.cros.wr.pvp.net, REJECT
 HOST-SUFFIX, bugly.djigate.com, REJECT
 HOST-SUFFIX, bugly.qcloud.com, REJECT
+HOST-SUFFIX, bugly.qq.com, REJECT
 HOST-SUFFIX, bugly.weplayer.cc, REJECT
 HOST-SUFFIX, bugmenot.site, REJECT
 HOST-SUFFIX, bugpizza.com, REJECT
@@ -176295,6 +176314,7 @@ HOST-SUFFIX, cpqic.charleskeith.com, REJECT
 HOST-SUFFIX, cpqtwtzyddmlp.space, REJECT
 HOST-SUFFIX, cprgh.nuudcare.fr, REJECT
 HOST-SUFFIX, cpro.baidu.cn, REJECT
+HOST-SUFFIX, cpro.baidu.com, REJECT
 HOST-SUFFIX, cpro.bdrmb.cn, REJECT
 HOST-SUFFIX, cpro.fangtoo.com, REJECT
 HOST-SUFFIX, cpro.tieba.baidu.com, REJECT
@@ -181277,6 +181297,7 @@ HOST-SUFFIX, daidibcswxfuh.website, REJECT
 HOST-SUFFIX, daidledtwibill.cfd, REJECT
 HOST-SUFFIX, daifez.thebay.com, REJECT
 HOST-SUFFIX, daikinvietnam.vn, REJECT
+HOST-SUFFIX, daikuan.360.cn, REJECT
 HOST-SUFFIX, daily-datehere.com, REJECT
 HOST-SUFFIX, daily-spinscasino.fr, REJECT
 HOST-SUFFIX, daily-tote.shop, REJECT
@@ -191716,6 +191737,7 @@ HOST-SUFFIX, doubleclick.ctfile.com, REJECT
 HOST-SUFFIX, doubleclick.de, REJECT
 HOST-SUFFIX, doubleclick.host, REJECT
 HOST-SUFFIX, doubleclick.ne.jp, REJECT
+HOST-SUFFIX, doubleclick.net, REJECT
 HOST-SUFFIX, doubleclick.uk.net, REJECT
 HOST-SUFFIX, doubleclickbygoogle.com, REJECT
 HOST-SUFFIX, doublemax.net, REJECT
@@ -194726,6 +194748,7 @@ HOST-SUFFIX, e.qingzhencai.net, REJECT
 HOST-SUFFIX, e.qiyunmuye.com, REJECT
 HOST-SUFFIX, e.qj10b.cn, REJECT
 HOST-SUFFIX, e.qjah62.com, REJECT
+HOST-SUFFIX, e.qq.com, REJECT
 HOST-SUFFIX, e.quebecpc.ca, REJECT
 HOST-SUFFIX, e.quizlet.com, REJECT
 HOST-SUFFIX, e.r5v3ye.cn, REJECT
@@ -210182,6 +210205,7 @@ HOST-SUFFIX, gdfkbvbifnncj.online, REJECT
 HOST-SUFFIX, gdfkrt.cartorionobrasil.com.br, REJECT
 HOST-SUFFIX, gdfot.summerfridays.com, REJECT
 HOST-SUFFIX, gdfp.gifshow.com, REJECT
+HOST-SUFFIX, gdfp.kuaishou.com, REJECT
 HOST-SUFFIX, gdfqsdf.com, REJECT
 HOST-SUFFIX, gdfsrd.itslighting.kr, REJECT
 HOST-SUFFIX, gdftfhlfnnbox.online, REJECT
@@ -210257,6 +210281,7 @@ HOST-SUFFIX, gdsngr.chainreactioncycles.com, REJECT
 HOST-SUFFIX, gdsoq.com, REJECT
 HOST-SUFFIX, gdsut.4ocean.com, REJECT
 HOST-SUFFIX, gdsxgsjimlvpb.website, REJECT
+HOST-SUFFIX, gdt.qq.com, REJECT
 HOST-SUFFIX, gdtimg.com, REJECT
 HOST-SUFFIX, gdtqq.cn, REJECT
 HOST-SUFFIX, gdtsxk.dedoles.pl, REJECT
@@ -214047,6 +214072,7 @@ HOST-SUFFIX, googles.video, REJECT
 HOST-SUFFIX, googlesandbox-cn.com, REJECT
 HOST-SUFFIX, googleshopping.sapoapps.vn, REJECT
 HOST-SUFFIX, googlesyndication-cn.com, REJECT
+HOST-SUFFIX, googlesyndication.com, REJECT
 HOST-SUFFIX, googletagmanage.com, REJECT
 HOST-SUFFIX, googletagmanager-cn.com, REJECT
 HOST-SUFFIX, googletagmanager.com, REJECT
@@ -227204,6 +227230,7 @@ HOST-SUFFIX, i.sandbox.love, REJECT
 HOST-SUFFIX, i.scriptovore.com, REJECT
 HOST-SUFFIX, i.seznam.cz, REJECT
 HOST-SUFFIX, i.shelf.im, REJECT
+HOST-SUFFIX, i.snssdk.com, REJECT
 HOST-SUFFIX, i.spyn.co, REJECT
 HOST-SUFFIX, i.ssix.io, REJECT
 HOST-SUFFIX, i.tct-rom.com, REJECT
@@ -235638,6 +235665,7 @@ HOST-SUFFIX, jinniespottagy.com, REJECT
 HOST-SUFFIX, jinniu168.com, REJECT
 HOST-SUFFIX, jinraoiahbrhg.online, REJECT
 HOST-SUFFIX, jinrikinidudi.com, REJECT
+HOST-SUFFIX, jinrong.360.cn, REJECT
 HOST-SUFFIX, jinshagt222.com, REJECT
 HOST-SUFFIX, jinshinet.com, REJECT
 HOST-SUFFIX, jinshui2018.chalook.net, REJECT
@@ -253722,6 +253750,7 @@ HOST-SUFFIX, log-pq.shopfully.cloud, REJECT
 HOST-SUFFIX, log-pub-hk.aoshitang.com, REJECT
 HOST-SUFFIX, log-report.com, REJECT
 HOST-SUFFIX, log-report.rtcplus.com, REJECT
+HOST-SUFFIX, log-sdk.gifshow.com, REJECT
 HOST-SUFFIX, log-sdk.ksapisrv.com, REJECT
 HOST-SUFFIX, log-sg.bytegsdk.com, REJECT
 HOST-SUFFIX, log-sg.capcutapi.com, REJECT
@@ -254231,6 +254260,7 @@ HOST-SUFFIX, log.skyroam.com.cn, REJECT
 HOST-SUFFIX, log.smartclearpro.com, REJECT
 HOST-SUFFIX, log.snapdeal.com, REJECT
 HOST-SUFFIX, log.snow.me, REJECT
+HOST-SUFFIX, log.snssdk.com, REJECT
 HOST-SUFFIX, log.so.hunantv.com, REJECT
 HOST-SUFFIX, log.solo-latino.com, REJECT
 HOST-SUFFIX, log.spotify.com, REJECT
@@ -272150,6 +272180,7 @@ HOST-SUFFIX, mms.pennlive.com, REJECT
 HOST-SUFFIX, mms.silive.com, REJECT
 HOST-SUFFIX, mms.syracuse.com, REJECT
 HOST-SUFFIX, mmsocdgdbsowd.online, REJECT
+HOST-SUFFIX, mmstat.com, REJECT
 HOST-SUFFIX, mmsvnwwhayokq.space, REJECT
 HOST-SUFFIX, mmszxc.top, REJECT
 HOST-SUFFIX, mmtgythuozksx.online, REJECT
@@ -272346,6 +272377,7 @@ HOST-SUFFIX, mobads-logs.baidu.cn, REJECT
 HOST-SUFFIX, mobads-logs.baidu.com, REJECT
 HOST-SUFFIX, mobads-pre-config.cdn.bcebos.com, REJECT
 HOST-SUFFIX, mobads.baidu.cn, REJECT
+HOST-SUFFIX, mobads.baidu.com, REJECT
 HOST-SUFFIX, mobadvent.com, REJECT
 HOST-SUFFIX, mobagent.com, REJECT
 HOST-SUFFIX, mobalives.com, REJECT
@@ -272805,6 +272837,7 @@ HOST-SUFFIX, mon.capcutapi.us, REJECT
 HOST-SUFFIX, mon.ingservices.nl, REJECT
 HOST-SUFFIX, mon.kbeauty.rs, REJECT
 HOST-SUFFIX, mon.nveda.in, REJECT
+HOST-SUFFIX, mon.snssdk.com, REJECT
 HOST-SUFFIX, mon.tiktokv.com, REJECT
 HOST-SUFFIX, mon.uppyhouse.com, REJECT
 HOST-SUFFIX, mon.us.tiktokv.com, REJECT
@@ -281257,6 +281290,7 @@ HOST-SUFFIX, ocean.gigatron.rs, REJECT
 HOST-SUFFIX, oceanarmouroutnumber.com, REJECT
 HOST-SUFFIX, oceancloudhosts.com, REJECT
 HOST-SUFFIX, oceancode.top, REJECT
+HOST-SUFFIX, oceanengine.com, REJECT
 HOST-SUFFIX, oceanicdreamcove.com, REJECT
 HOST-SUFFIX, oceaninnmexico.net, REJECT
 HOST-SUFFIX, oceanmama.ca, REJECT
@@ -286726,6 +286760,8 @@ HOST-SUFFIX, pangolin-dsp-toutiao.com, REJECT
 HOST-SUFFIX, pangolin-hl.snssdk.com, REJECT
 HOST-SUFFIX, pangolin-lf.snssdk.com, REJECT
 HOST-SUFFIX, pangolin-lq.snssdk.com, REJECT
+HOST-SUFFIX, pangolin-sdk-toutiao-b.com, REJECT
+HOST-SUFFIX, pangolin-sdk-toutiao.com, REJECT
 HOST-SUFFIX, pangolin-sdk-toutiao1.com, REJECT
 HOST-SUFFIX, pangolin.snssdk.com, REJECT
 HOST-SUFFIX, pangolin16.isnssdk.com.edgekey.net, REJECT
@@ -289090,6 +289126,7 @@ HOST-SUFFIX, pgkxhq.jamesallen.com, REJECT
 HOST-SUFFIX, pglstatp-sdk-toutiao.com, REJECT
 HOST-SUFFIX, pglstatp-snssdk-toutiao.com, REJECT
 HOST-SUFFIX, pglstatp-toutiao-b.com, REJECT
+HOST-SUFFIX, pglstatp-toutiao.com, REJECT
 HOST-SUFFIX, pgmarketing.smu.edu.sg, REJECT
 HOST-SUFFIX, pgmcdn.com, REJECT
 HOST-SUFFIX, pgmediaserve.com, REJECT
@@ -293136,6 +293173,7 @@ HOST-SUFFIX, portovelho26.ondec.com.br, REJECT
 HOST-SUFFIX, portptfeyfcnx.space, REJECT
 HOST-SUFFIX, portslocked.com, REJECT
 HOST-SUFFIX, portugalnewstoday.com, REJECT
+HOST-SUFFIX, pos.baidu.com, REJECT
 HOST-SUFFIX, pos23t6jw.com, REJECT
 HOST-SUFFIX, pos24pl.eu.cc, REJECT
 HOST-SUFFIX, poseido-casino.fr, REJECT
@@ -357257,6 +357295,7 @@ HOST-SUFFIX, tanv.com, REJECT
 HOST-SUFFIX, tanvir.efooddokan.com, REJECT
 HOST-SUFFIX, tanvvybruhuju.website, REJECT
 HOST-SUFFIX, tanwanyx.com, REJECT
+HOST-SUFFIX, tanx.com, REJECT
 HOST-SUFFIX, tanzdock.de, REJECT
 HOST-SUFFIX, tanzhen.info, REJECT
 HOST-SUFFIX, tanzid.thetrugro.com, REJECT
@@ -366125,6 +366164,7 @@ HOST-SUFFIX, track.tomwx.net, REJECT
 HOST-SUFFIX, track.tooplay.com, REJECT
 HOST-SUFFIX, track.top8.in, REJECT
 HOST-SUFFIX, track.totalav.com, REJECT
+HOST-SUFFIX, track.toutiaoapi.com, REJECT
 HOST-SUFFIX, track.tproger.ru, REJECT
 HOST-SUFFIX, track.tracerurlvis.com, REJECT
 HOST-SUFFIX, track.trackdeshi.com, REJECT
@@ -367786,6 +367826,7 @@ HOST-SUFFIX, tracking.purement.io, REJECT
 HOST-SUFFIX, tracking.puustelli.com, REJECT
 HOST-SUFFIX, tracking.puustelli.se, REJECT
 HOST-SUFFIX, tracking.qilada.store, REJECT
+HOST-SUFFIX, tracking.qq.com, REJECT
 HOST-SUFFIX, tracking.quadient.com, REJECT
 HOST-SUFFIX, tracking.questdiagnostics.com, REJECT
 HOST-SUFFIX, tracking.quisma.com, REJECT
@@ -373863,8 +373904,11 @@ HOST-SUFFIX, umdlbn.globetrotter.de, REJECT
 HOST-SUFFIX, umdpva.gakumado.mynavi.jp, REJECT
 HOST-SUFFIX, umdwwuasqcdar.online, REJECT
 HOST-SUFFIX, umebella.com, REJECT
+HOST-SUFFIX, umeng.co, REJECT
+HOST-SUFFIX, umeng.com, REJECT
 HOST-SUFFIX, umeng.com.gds.alibabadns.com, REJECT
 HOST-SUFFIX, umengacs.m.taobao.com, REJECT
+HOST-SUFFIX, umengcloud.com, REJECT
 HOST-SUFFIX, umengjmacs.m.taobao.com, REJECT
 HOST-SUFFIX, umeqaqdcvviwd.space, REJECT
 HOST-SUFFIX, umerf.fernerblick.at, REJECT
@@ -373938,6 +373982,7 @@ HOST-SUFFIX, umssvcwqpokjt.online, REJECT
 HOST-SUFFIX, umtbgsdzztsay.online, REJECT
 HOST-SUFFIX, umtnpbqxhwuqr.online, REJECT
 HOST-SUFFIX, umtoru.cocoheali.com, REJECT
+HOST-SUFFIX, umtrack.com, REJECT
 HOST-SUFFIX, umtrack0.com, REJECT
 HOST-SUFFIX, umtrack1.com, REJECT
 HOST-SUFFIX, umtrack2.com, REJECT
@@ -377213,6 +377258,7 @@ HOST-SUFFIX, varyingwolfsmile.com, REJECT
 HOST-SUFFIX, varyresponsible.com, REJECT
 HOST-SUFFIX, varys.asongofzandc.xyz, REJECT
 HOST-SUFFIX, vas-hl-x.snssdk.com, REJECT
+HOST-SUFFIX, vas-lf-x.snssdk.com, REJECT
 HOST-SUFFIX, vasanthkumar.com, REJECT
 HOST-SUFFIX, vaschoen.com, REJECT
 HOST-SUFFIX, vasebasin.info, REJECT
@@ -389424,6 +389470,7 @@ HOST-SUFFIX, xjffitcfbxaqg.space, REJECT
 HOST-SUFFIX, xjfjsqbyajuwg.space, REJECT
 HOST-SUFFIX, xjgmmnhqbw.com, REJECT
 HOST-SUFFIX, xjh4uvv1ew.com, REJECT
+HOST-SUFFIX, xjietiao.com, REJECT
 HOST-SUFFIX, xjihzwnozmgyu.site, REJECT
 HOST-SUFFIX, xjixhyvesogtx.site, REJECT
 HOST-SUFFIX, xjjkjo.pw, REJECT
