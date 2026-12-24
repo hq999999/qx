@@ -5,6 +5,8 @@ from urllib.parse import urlparse
 
 # 你的自有规则文件（只改这个文件；重复行会被原地注释掉，不会删除）
 CUSTOM_FILE = Path("custom-ad.list")
+# 白名单文件（命中这里的规则会在合并外部源时剔除）
+ALLOW_FILE = Path("allow.list")
 # 自动生成的合并产物（给 Quantumult X 订阅用，不要手动改）
 OUTPUT_FILE = Path("adti-ad.list")
 
