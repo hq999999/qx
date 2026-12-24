@@ -1,5 +1,5 @@
 # Merged AdBlock Rules for Quantumult X
-# Custom active: 20 | Custom dup-commented: 47 | Whitelist removed: 0 | External unique: 397177
+# Custom active: 21 | Custom dup-commented: 47 | Whitelist removed: 0 | External unique: 397177
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
 # 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
@@ -7,11 +7,12 @@
 
 # ============================================================
 # Quantumult X 分流规则 · 广告 / 追踪拦截
-# 优化版本：2026-11-21
+# 优化版本：2026-12-24
 # 策略：广告 REJECT / 核心服务 DIRECT
 # ============================================================
 # 2026-11-25号 测试
-
+#红果游戏广告
+HOST-KEYWORD,lq.zijieapi.com,REJECT
 HOST-SUFFIX, dailygn.com, REJECT
 HOST-KEYWORD, mgsdk, REJECT
 
