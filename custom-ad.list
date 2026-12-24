@@ -4,11 +4,12 @@
 
 # ============================================================
 # Quantumult X 分流规则 · 广告 / 追踪拦截
-# 优化版本：2026-11-21
+# 优化版本：2026-12-24
 # 策略：广告 REJECT / 核心服务 DIRECT
 # ============================================================
 # 2026-11-25号 测试
-
+#红果游戏广告
+HOST-KEYWORD,lq.zijieapi.com,REJECT
 HOST-SUFFIX, dailygn.com, REJECT
 HOST-KEYWORD, mgsdk, REJECT
 
