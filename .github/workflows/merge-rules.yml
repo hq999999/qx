@@ -2,7 +2,7 @@ name: Merge AdBlock Rules
 
 on:
   schedule:
-    - cron: "52 3 * * *" # 每天北京时间 04:17 自动运行（错峰整点）
+    - cron: "55 3 * * *" # 每天北京时间 04:17 自动运行（错峰整点）
   workflow_dispatch:      # 支持网页手动触发
     inputs:
       disable_guard:
