@@ -12,7 +12,7 @@
 
 
 HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
-HOST-WILDCARD,*-lq.fqnovel.com,REJECT
+HOST-WILDCARD,*-normal-lq.fqnovel.com,REJECT
 HOST,bsync3-normal-lq.zijieapi.com,REJECT
 HOST,i-lq.snssdk.com,REJECT
 HOST-SUFFIX,dailygn.com,REJECT
