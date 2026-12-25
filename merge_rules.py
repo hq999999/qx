@@ -73,6 +73,7 @@ SKIP_COLLAPSE_DOMAINS: set[str] = set()
 
 COMMENT_SPLIT_RE = re.compile(r"\s+#|\s+//")
 DOMAIN_LIKE_RE = re.compile(r"^[a-z0-9.-]+\.[a-z]{2,}$")
+NEWLINE_RE = re.compile(r"[\r\n]+")
 WILDCARD_CHARS = ("*", "?")
 MAX_WORKERS = 6
 FETCH_RETRIES = 2
@@ -86,6 +87,20 @@ class ParsedRule:
     key: tuple[str, str]
     policy: str
     params: tuple[str, ...]
+
+
+def sanitize_single_line(text: str) -> str:
+    """将换行符压成单个空格，防止注释或规则意外拆成多行。"""
+    return NEWLINE_RE.sub(" ", text).strip()
+
+
+def short_source_tag(srcs: list[str] | tuple[str, ...]) -> str:
+    """提取精简来源标签（如 qx.list），并剥离换行防止拆成多行。"""
+    if not srcs:
+        return "external"
+    first = srcs[0].split("#", 1)[0]
+    tail = first.rstrip("/").split("/")[-1] or first
+    return sanitize_single_line(tail)
 
 
 def strip_inline_comment(line: str) -> str:
@@ -291,9 +306,11 @@ def collapse_host_suffix_duplicates(
         if keep_key not in primary_source and drop_key in primary_source:
             primary_source[keep_key] = primary_source[drop_key]
 
-        drop_srcs = ", ".join(all_sources.get(drop_key, []))
+        drop_short = short_source_tag(all_sources.get(drop_key, []))
         collapsed_records.append(
-            f"DROP {drop_key[0]}, {domain} (kept {keep_key[0]}) <= [{drop_srcs}]"
+            sanitize_single_line(
+                f"DROP {drop_key[0]}, {domain} (kept {keep_key[0]}) <= [{drop_short}]"
+            )
         )
         del external_rules[drop_key]
         primary_source.pop(drop_key, None)
@@ -368,8 +385,13 @@ def main() -> None:
         for key in external_rules:
             matched_by = is_whitelisted(key, allow_rules, allow_set)
             if matched_by:
-                srcs = ", ".join(all_sources.get(key, []))
-                allowed_records.append(f"{key[0]}, {key[1]}  <=  [{srcs}]  (by {matched_by})")
+                srcs = all_sources.get(key, [])
+                short_src = short_source_tag(srcs)
+                allowed_records.append(
+                    sanitize_single_line(
+                        f"{key[0]}, {key[1]}  <=  [{short_src}]  (by {matched_by})"
+                    )
+                )
                 to_remove.append(key)
 
         for key in to_remove:
@@ -405,15 +427,16 @@ def main() -> None:
                     else superset_key  # type: ignore[assignment]
                 )
                 dup_count += 1
-                srcs = ", ".join(
+                short_src = short_source_tag(
                     all_sources.get(hit_key, [primary_source.get(hit_key, "external")])
                 )
                 tag = "DUP" if hit_key == parsed.key else "DUP-SUPERSET"
-                custom_output_lines.append(f"# [{tag} -> {srcs}] {line}")
+                clean_line = sanitize_single_line(line)
+                custom_output_lines.append(f"# [{tag} -> {short_src}] {clean_line}")
             else:
                 if parsed:
                     active_custom_count += 1
-                custom_output_lines.append(line)
+                custom_output_lines.append(sanitize_single_line(line))
 
     # 5. 生成纯规则 adti-ad.list 与独立溯源表 rule-sources.txt
     sorted_keys = sorted(external_rules.keys())
@@ -428,9 +451,10 @@ def main() -> None:
         rule_str = format_qx_rule(rule)
         srcs = all_sources.get(key, [primary_source.get(key, "unknown")])
         primary = srcs[0]
+        all_joined = sanitize_single_line(", ".join(srcs))
         external_sorted.append(rule_str)
         source_map_lines.append(
-            f"{rule_str}  |  primary={primary}  |  all={', '.join(srcs)}"
+            f"{rule_str}  |  primary={sanitize_single_line(primary)}  |  all={all_joined}"
         )
 
     header = [
