@@ -2,13 +2,19 @@ name: Merge AdBlock Rules
 
 on:
   schedule:
-    - cron: "0 20 * * *" # 每天北京时间 04:00 自动运行
+    - cron: "17 20 * * *" # 每天北京时间 04:17 自动运行（错峰整点）
   workflow_dispatch:      # 支持网页手动触发
   push:
+    branches:
+      - main
     paths:
       - "custom-ad.list"
       - "merge_rules.py"
       - "allow.list"
+
+concurrency:
+  group: merge-adblock-rules
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -35,7 +41,8 @@ jobs:
           git add -f adti-ad.list rule-sources.txt
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "chore: update merged adti-ad.list and rule-sources.txt"
-            git push
+            exit 0
           fi
+          git commit -m "chore: update merged adti-ad.list and rule-sources.txt"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          git push
