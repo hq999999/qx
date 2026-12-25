@@ -1,6 +1,6 @@
 # Merged AdBlock Rules for Quantumult X
-# Generated at: 2026-12-25 12:05:45 CST (UTC+08:00) | Trigger: workflow_dispatch
-# Custom active: 27 | Custom dup-commented: 50 | Whitelist removed: 0 | External unique: 360931 | Wildcard fixed: 80 | Collapsed: 109486
+# Generated at: 2026-12-25 12:18:47 CST (UTC+08:00) | Trigger: push
+# Custom active: 34 | Custom dup-commented: 50 | Whitelist removed: 0 | External unique: 360931 | Wildcard fixed: 80 | Collapsed: 109486
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
 # 格式示例：HOST / HOST-SUFFIX / HOST-KEYWORD / IP-CIDR, 值, REJECT
@@ -27,6 +27,14 @@ HOST,ecom3-normal-lq.ecombdapi.com,REJECT
 HOST,ec3-core-lq.ecombdapi.com,REJECT
 HOST,abtest3-misc-lq.zijieapi.com,REJECT
 HOST,gecko5-lq.zijieapi.com,REJECT
+HOST,ecom5-normal-lq.ecombdapi.com,REJECT
+HOST,isaas5-normal-lq.ecombdapi.com,REJECT
+HOST,webcast5-open-lq.douyin.com,REJECT
+HOST,ec5-core-lq.ecombdapi.com,REJECT
+HOST,log5-applog-lq.fqnovel.com,REJECT
+HOST,frontier100-toutiao-lq.fqnovel.com,REJECT
+HOST,api5-normal-sinfonlinea.fqnovel.com,REJECT
+
 
 # ==================== 360 / 借贷 ====================
 
