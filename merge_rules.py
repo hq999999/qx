@@ -1,13 +1,17 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
+import os
 import re
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 # 你的自有规则文件（只改这个文件；与外部重复的行会在输出中注释掉，不删除）
 CUSTOM_FILE = Path("custom-ad.list")
@@ -71,6 +75,9 @@ PREFERRED_EXACT_DOMAIN_TYPE = "HOST-SUFFIX"
 # 跳过折叠的特例域名集合（如需保留两条可加入这里）
 SKIP_COLLAPSE_DOMAINS: set[str] = set()
 
+# 统计时间默认使用北京时间（东八区），避免 Runner 处于 UTC 导致看错日期
+DISPLAY_TZ = ZoneInfo("Asia/Shanghai")
+
 COMMENT_SPLIT_RE = re.compile(r"\s+#|\s+//")
 DOMAIN_LIKE_RE = re.compile(r"^[a-z0-9.-]+\.[a-z]{2,}$")
 NEWLINE_RE = re.compile(r"[\r\n]+")
@@ -87,6 +94,46 @@ class ParsedRule:
     key: tuple[str, str]
     policy: str
     params: tuple[str, ...]
+
+
+def parse_args() -> argparse.Namespace:
+    """解析命令行参数，支持显式指定本次触发来源。"""
+    parser = argparse.ArgumentParser(description="Merge AdBlock rules for Quantumult X.")
+    parser.add_argument(
+        "--trigger",
+        default="",
+        help="触发方式（如 schedule / manual / workflow_dispatch / push / local）",
+    )
+    return parser.parse_args()
+
+
+def resolve_trigger(cli_trigger: str) -> str:
+    """按 参数 > 环境变量 > 默认值 解析触发方式，并统一成可读标签。"""
+    raw = (
+        cli_trigger
+        or os.environ.get("MERGE_TRIGGER", "")
+        or os.environ.get("GITHUB_EVENT_NAME", "")
+        or "local"
+    ).strip()
+    clean = sanitize_single_line(raw).lower()
+    mapping = {
+        "schedule": "schedule (定时)",
+        "workflow_dispatch": "manual (手动)",
+        "manual": "manual (手动)",
+        "push": "push (推送)",
+        "local": "local (本地)",
+    }
+    return mapping.get(clean, clean)
+
+
+def format_precise_timestamp() -> str:
+    """返回精确到秒的时间戳（优先 Asia/Shanghai）。"""
+    try:
+        now = datetime.now(DISPLAY_TZ)
+        return now.strftime("%Y-%m-%d %H:%M:%S %Z (UTC+08:00)")
+    except Exception:
+        now = datetime.now(timezone.utc).astimezone()
+        return now.strftime("%Y-%m-%d %H:%M:%S %z")
 
 
 def sanitize_single_line(text: str) -> str:
@@ -319,6 +366,10 @@ def collapse_host_suffix_duplicates(
 
 
 def main() -> None:
+    args = parse_args()
+    trigger_label = resolve_trigger(args.trigger)
+    generated_at = format_precise_timestamp()
+
     allow_rules = load_allow_rules()
     allow_set = set(allow_rules)
 
@@ -443,6 +494,7 @@ def main() -> None:
     external_sorted: list[str] = []
     source_map_lines: list[str] = [
         "# Rule Source Index (rule | primary | all)",
+        f"# Generated at: {generated_at} | Trigger: {trigger_label}",
         "",
     ]
 
@@ -459,6 +511,7 @@ def main() -> None:
 
     header = [
         "# Merged AdBlock Rules for Quantumult X",
+        f"# Generated at: {generated_at} | Trigger: {trigger_label}",
         (
             f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} "
             f"| Whitelist removed: {len(allowed_records)} | External unique: {len(external_sorted)} "
@@ -485,7 +538,8 @@ def main() -> None:
     SOURCE_MAP_FILE.write_text("\n".join(source_map_lines) + "\n", encoding="utf-8")
 
     print(
-        f"Done! Active custom: {active_custom_count}, "
+        f"Done! Trigger: {trigger_label} | Time: {generated_at} | "
+        f"Active custom: {active_custom_count}, "
         f"Dup-commented: {dup_count}, Whitelist removed: {len(allowed_records)}, "
         f"External: {len(external_sorted)}, Wildcard fixed: {wildcard_fixed_count}, "
         f"Collapsed: {len(collapsed_records)}"
