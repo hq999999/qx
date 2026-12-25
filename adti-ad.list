@@ -12,10 +12,10 @@
 # ============================================================
 # 2026-11-25号 测试
 #红果游戏广告
-# [DUP -> yfamilys.com/adultraplus.conf] HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
+# [DUP -> adultraplus.conf] HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
 HOST-WILDCARD,*-lq.fqnovel.com,REJECT
 HOST,bsync3-normal-lq.zijieapi.com,REJECT
-# [DUP -> yfamilys.com/adultraplus.conf] HOST,i-lq.snssdk.com,REJECT
+# [DUP -> adultraplus.conf] HOST,i-lq.snssdk.com,REJECT
 HOST-SUFFIX,dailygn.com,REJECT
 HOST-KEYWORD,mgsdk,REJECT
 HOST,api5-normal-lq.fqnovel.com,REJECT
@@ -27,15 +27,15 @@ HOST,gecko5-lq.zijieapi.com,REJECT
 
 # ==================== 360 / 借贷 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,daikuan.360.cn,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,jinrong.360.cn,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,xjietiao.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,daikuan.360.cn,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,jinrong.360.cn,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,xjietiao.com,REJECT
 
 
 # ==================== 小说 / 视频广告 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.qznovelvod.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/adultraplus.conf] HOST-SUFFIX,ad-sign.byteimg.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.qznovelvod.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad-sign.byteimg.com,REJECT
 
 # 图片资源域名，暂不拦截
 # HOST-SUFFIX,fqnovelpic.com,REJECT
@@ -56,77 +56,77 @@ HOST-SUFFIX,log.redfruitdrama.com,REJECT
 
 # ==================== 字节 / 穿山甲 / 今日头条 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,vas-lf-x.snssdk.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, raw.githubusercontent.com/qx.list] HOST-SUFFIX,log.snssdk.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,mon.snssdk.com,REJECT
-# [DUP -> raw.githubusercontent.com/adblockloon.list, raw.githubusercontent.com/qx.list] HOST-SUFFIX,i.snssdk.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,vas-lf-x.snssdk.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,log.snssdk.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,mon.snssdk.com,REJECT
+# [DUP -> adblockloon.list] HOST-SUFFIX,i.snssdk.com,REJECT
 HOST,frontier-aweme.snssdk.com,REJECT
 
-# [DUP -> raw.githubusercontent.com/ban.list, raw.githubusercontent.com/quantumultx-rules.txt, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,pglstatp-toutiao.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, raw.githubusercontent.com/quantumultx-rules.txt, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
-# [DUP -> raw.githubusercontent.com/quantumultx-rules.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,pglstatp-toutiao.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+# [DUP -> quantumultx-rules.txt] HOST-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
 
-# [DUP -> raw.githubusercontent.com/ban.list, raw.githubusercontent.com/quantumultx-rules.txt, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,ad.toutiao.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.bytedance.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,track.toutiaoapi.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.toutiao.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.bytedance.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,track.toutiaoapi.com,REJECT
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,oceanengine.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,oceanengine.com,REJECT
 HOST-SUFFIX,ad.oceanengine.com,REJECT
 
 
 # ==================== 快手广告 SDK ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,gdfp.kuaishou.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,log-sdk.gifshow.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,ad.partner.gifshow.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, raw.githubusercontent.com/qx.list] HOST-SUFFIX,api.e.kuaishou.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,ad.kuaishou.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adweb.kuaishou.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,gdfp.kuaishou.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,log-sdk.gifshow.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.partner.gifshow.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,api.e.kuaishou.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.kuaishou.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,adweb.kuaishou.com,REJECT
 
 
 # ==================== 腾讯广告 / 广点通 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,ad.qq.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list, yfamilys.com/adultraplus.conf] HOST-SUFFIX,adstats.tencentmusic.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,tracking.qq.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,ad.qq.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,adstats.tencentmusic.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,tracking.qq.com,REJECT
 HOST-SUFFIX,sdkconfig.qq.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,e.qq.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,gdt.qq.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/qx.list, yfamilys.com/adultraplus.conf] HOST-SUFFIX,adsmind.gdtimg.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,e.qq.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,gdt.qq.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,adsmind.gdtimg.com,REJECT
 
 
 # ==================== 百度广告 / 百度联盟 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-SUFFIX,adx.baidu.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,mobads.baidu.com,REJECT
-# [DUP -> yfamilys.com/AntiAD.list] HOST-SUFFIX,wn.pos.baidu.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,cpro.baidu.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,pos.baidu.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,adx.baidu.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,mobads.baidu.com,REJECT
+# [DUP -> AntiAD.list] HOST-SUFFIX,wn.pos.baidu.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,cpro.baidu.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,pos.baidu.com,REJECT
 
 
 # ==================== 阿里妈妈 / 友盟 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,umeng.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt] HOST-SUFFIX,umtrack.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, anti-ad.net/surge.txt] HOST-SUFFIX,umeng.co,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,umengcloud.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,umeng.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,umtrack.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,umeng.co,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,umengcloud.com,REJECT
 
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list] HOST-SUFFIX,tanx.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list] HOST-SUFFIX,alimama.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list] HOST-SUFFIX,mmstat.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,tanx.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,alimama.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,mmstat.com,REJECT
 
 
 # ==================== 第三方分析 / 埋点 ====================
 
-# [DUP -> yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, raw.githubusercontent.com/qx.list] HOST-SUFFIX,bugly.qq.com,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,app-measurement.com,REJECT
+# [DUP -> AntiAD.list] HOST-SUFFIX,bugly.qq.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,app-measurement.com,REJECT
 
 
 # ==================== 海外广告网络 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf] HOST-SUFFIX,doubleclick.net,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list, raw.githubusercontent.com/adblockloon.list, anti-ad.net/surge.txt, yfamilys.com/adultraplus.conf, raw.githubusercontent.com/qx.list] HOST-SUFFIX,googlesyndication.com,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,doubleclick.net,REJECT
+# [DUP -> ban.list] HOST-SUFFIX,googlesyndication.com,REJECT
 
 
 # ==================== CDN / 广告分发 ====================
@@ -136,9 +136,9 @@ HOST-SUFFIX,v.smtcdns.com,REJECT
 
 # ==================== 通用广告关键词 ====================
 
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list] HOST-KEYWORD,adservice,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list, yfamilys.com/AntiAD.list] HOST-KEYWORD,adsdk,REJECT
-# [DUP -> raw.githubusercontent.com/ban.list] HOST-KEYWORD,adtrack,REJECT
+# [DUP -> ban.list] HOST-KEYWORD,adservice,REJECT
+# [DUP -> ban.list] HOST-KEYWORD,adsdk,REJECT
+# [DUP -> ban.list] HOST-KEYWORD,adtrack,REJECT
 
 
 # ==================== 红果短剧核心服务放行 ====================
