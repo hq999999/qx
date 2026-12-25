@@ -1,5 +1,5 @@
 # Merged AdBlock Rules for Quantumult X
-# Generated at: 2026-12-25 12:03:12 CST (UTC+08:00) | Trigger: push
+# Generated at: 2026-12-25 12:05:45 CST (UTC+08:00) | Trigger: workflow_dispatch
 # Custom active: 27 | Custom dup-commented: 50 | Whitelist removed: 0 | External unique: 360931 | Wildcard fixed: 80 | Collapsed: 109486
 
 # === 自定义拦截名单（只在这里手动增删，不会被 Action 覆盖） ===
@@ -8,7 +8,7 @@
 
 # ============================================================
 # Quantumult X 分流规则 · 广告 / 追踪拦截
-# 优化版本：2026-12-24
+
 # 策略：广告 REJECT / 核心服务 DIRECT
 # ============================================================
 # 2026-11-25号 测试
