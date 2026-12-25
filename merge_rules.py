@@ -1,10 +1,19 @@
+from __future__ import annotations
+
+import hashlib
+import re
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import urlparse
+
 # 同域名下 HOST 与 HOST-SUFFIX 冲突时的优选目标：
 # "HOST-SUFFIX" = 覆盖率优先（推荐，已包含精准匹配与子域名）；"HOST" = 仅保留精确匹配键
 PREFERRED_EXACT_DOMAIN_TYPE = "HOST-SUFFIX"
 
 DOMAIN_LIKE_RE = re.compile(r"^[a-z0-9.-]+\.[a-z]{2,}$")
-
-
 def is_exact_domain(value: str) -> bool:
     """判断是否为可做精准域名优选的纯域名（排除通配符、IP、关键词）。"""
     if any(ch in value for ch in ("*", "?", "/", ":")):
