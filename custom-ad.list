@@ -8,7 +8,9 @@
 # 策略：广告 REJECT / 核心服务 DIRECT
 # ============================================================
 # 2026-11-25号 测试
-#红果游戏广告
+#红果短接自测抓包广告
+
+
 HOST-WILDCARD,*-normal-lq.zijieapi.com,REJECT
 HOST-WILDCARD,*-lq.fqnovel.com,REJECT
 HOST,bsync3-normal-lq.zijieapi.com,REJECT
