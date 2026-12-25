@@ -29,7 +29,7 @@ HOST,webcast5-open-lq.douyin.com,REJECT
 HOST,ec5-core-lq.ecombdapi.com,REJECT
 HOST,log5-applog-lq.fqnovel.com,REJECT
 HOST,frontier100-toutiao-lq.fqnovel.com,REJECT
-HOST,api5-normal-sinfonlinea.fqnovel.com,REJECT
+#HOST,api5-normal-sinfonlinea.fqnovel.com,REJECT
 
 
 # ==================== 360 / 借贷 ====================
