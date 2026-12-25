@@ -2,8 +2,13 @@ name: Merge AdBlock Rules
 
 on:
   schedule:
-    - cron: "17 20 * * *" # 每天北京时间 04:17 自动运行（错峰整点）
+    - cron: "52 3 * * *" # 每天北京时间 04:17 自动运行（错峰整点）
   workflow_dispatch:      # 支持网页手动触发
+    inputs:
+      disable_guard:
+        description: "Temporarily disable shrink guard circuit breaker"
+        type: boolean
+        default: false
   push:
     branches:
       - main
@@ -25,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -32,17 +39,42 @@ jobs:
           python-version: "3.12"
 
       - name: Run merge script
-        run: python merge_rules.py
+        env:
+          SHRINK_GUARD: ${{ inputs.disable_guard && '0' || '1' }}
+          MAX_DROP_RATIO: "0.25"
+        run: python merge_rules.py --trigger "${{ github.event_name }}"
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f adti-ad.list rule-sources.txt
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "chore: update merged adti-ad.list and rule-sources.txt"
+
+          # 仅当去掉前 3 行头注释（含秒级时间戳与统计行）后仍有差异才提交，避免空转
+          has_body_diff=0
+          for f in adti-ad.list rule-sources.txt; do
+            if git rev-parse --verify HEAD:"$f" >/dev/null 2>&1; then
+              old_body=$(git show HEAD:"$f" | tail -n +4)
+              new_body=$(tail -n +4 "$f")
+              if [ "$old_body" != "$new_body" ]; then
+                has_body_diff=1
+                break
+              fi
+            else
+              has_body_diff=1
+              break
+            fi
+          done
+
+          if [ "$has_body_diff" -eq 0 ]; then
+            echo "Only header/timestamp changed; skipping commit."
+            exit 0
+          fi
+
+          git commit -m "chore: update merged adti-ad.list and rule-sources.txt (${{ github.event_name }})"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
           git push
