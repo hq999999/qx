@@ -1,4 +1,5 @@
 # Rule Source Index (rule | primary | all)
+# Generated at: 2026-12-25 11:36:51 CST (UTC+08:00) | Trigger: push (推送)
 
 HOST, 0.0.0.1, REJECT  |  primary=raw.githubusercontent.com/qx.list  |  all=raw.githubusercontent.com/qx.list
 HOST, 00-gov.cn, REJECT  |  primary=yfamilys.com/AntiAD.list  |  all=yfamilys.com/AntiAD.list
