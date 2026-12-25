@@ -75,11 +75,16 @@ PREFERRED_EXACT_DOMAIN_TYPE = "HOST-SUFFIX"
 # 跳过折叠的特例域名集合（如需保留两条可加入这里）
 SKIP_COLLAPSE_DOMAINS: set[str] = set()
 
+# 防静默缩水熔断开关与阈值（外部规则相对上次下降超过该比例则报错退出）
+ENABLE_SHRINK_GUARD = True
+MAX_DROP_RATIO = 0.25
+
 # 统计时间默认使用北京时间（东八区），避免 Runner 处于 UTC 导致看错日期
 DISPLAY_TZ = ZoneInfo("Asia/Shanghai")
 
 COMMENT_SPLIT_RE = re.compile(r"\s+#|\s+//")
 DOMAIN_LIKE_RE = re.compile(r"^[a-z0-9.-]+\.[a-z]{2,}$")
+EXTERNAL_COUNT_RE = re.compile(r"\bExternal unique:\s*(\d+)")
 NEWLINE_RE = re.compile(r"[\r\n]+")
 WILDCARD_CHARS = ("*", "?")
 MAX_WORKERS = 6
@@ -97,33 +102,51 @@ class ParsedRule:
 
 
 def parse_args() -> argparse.Namespace:
-    """解析命令行参数，支持显式指定本次触发来源。"""
+    """解析命令行参数，支持触发来源与防缩水熔断控制。"""
     parser = argparse.ArgumentParser(description="Merge AdBlock rules for Quantumult X.")
     parser.add_argument(
         "--trigger",
         default="",
-        help="触发方式（如 schedule / manual / workflow_dispatch / push / local）",
+        help="Trigger source (e.g. schedule, workflow_dispatch, push, local)",
+    )
+    guard_group = parser.add_mutually_exclusive_group()
+    guard_group.add_argument(
+        "--shrink-guard",
+        dest="shrink_guard",
+        action="store_true",
+        default=None,
+        help="Enable shrink guard circuit breaker",
+    )
+    guard_group.add_argument(
+        "--no-shrink-guard",
+        dest="shrink_guard",
+        action="store_false",
+        default=None,
+        help="Disable shrink guard circuit breaker",
+    )
+    parser.add_argument(
+        "--max-drop-ratio",
+        type=float,
+        default=None,
+        help="Max allowed drop ratio before aborting (e.g. 0.25 = 25%)",
     )
     return parser.parse_args()
 
 
+def sanitize_single_line(text: str) -> str:
+    """将换行符压成单个空格，防止注释或规则意外拆成多行。"""
+    return NEWLINE_RE.sub(" ", text).strip()
+
+
 def resolve_trigger(cli_trigger: str) -> str:
-    """按 参数 > 环境变量 > 默认值 解析触发方式，并统一成可读标签。"""
+    """按 参数 > 环境变量 > 默认值 解析触发方式。"""
     raw = (
         cli_trigger
         or os.environ.get("MERGE_TRIGGER", "")
         or os.environ.get("GITHUB_EVENT_NAME", "")
         or "local"
-    ).strip()
-    clean = sanitize_single_line(raw).lower()
-    mapping = {
-        "schedule": "schedule (定时)",
-        "workflow_dispatch": "manual (手动)",
-        "manual": "manual (手动)",
-        "push": "push (推送)",
-        "local": "local (本地)",
-    }
-    return mapping.get(clean, clean)
+    )
+    return sanitize_single_line(raw).lower() or "unknown"
 
 
 def format_precise_timestamp() -> str:
@@ -136,9 +159,41 @@ def format_precise_timestamp() -> str:
         return now.strftime("%Y-%m-%d %H:%M:%S %z")
 
 
-def sanitize_single_line(text: str) -> str:
-    """将换行符压成单个空格，防止注释或规则意外拆成多行。"""
-    return NEWLINE_RE.sub(" ", text).strip()
+def resolve_shrink_guard(
+    cli_flag: bool | None,
+    cli_ratio: float | None,
+) -> tuple[bool, float]:
+    """解析熔断开关与最大允许跌幅比例。"""
+    if cli_flag is not None:
+        enabled = cli_flag
+    else:
+        env_guard = os.environ.get("SHRINK_GUARD", "").strip().lower()
+        if env_guard in {"0", "false", "off", "no"}:
+            enabled = False
+        elif env_guard in {"1", "true", "on", "yes"}:
+            enabled = True
+        else:
+            enabled = ENABLE_SHRINK_GUARD
+
+    if cli_ratio is not None:
+        max_drop = cli_ratio
+    else:
+        env_ratio = os.environ.get("MAX_DROP_RATIO", "").strip()
+        max_drop = float(env_ratio) if env_ratio else MAX_DROP_RATIO
+
+    return enabled, max(0.0, min(0.99, max_drop))
+
+
+def load_previous_external_count(output_file: Path) -> int | None:
+    """从现有 adti-ad.list 读取上次 External unique 数量；缺失时返回 None。"""
+    if not output_file.exists():
+        return None
+    text = output_file.read_text(encoding="utf-8", errors="ignore")
+    for line in text.splitlines()[:10]:
+        match = EXTERNAL_COUNT_RE.search(line)
+        if match:
+            return int(match.group(1))
+    return None
 
 
 def short_source_tag(srcs: list[str] | tuple[str, ...]) -> str:
@@ -369,6 +424,9 @@ def main() -> None:
     args = parse_args()
     trigger_label = resolve_trigger(args.trigger)
     generated_at = format_precise_timestamp()
+    guard_enabled, max_drop_ratio = resolve_shrink_guard(
+        args.shrink_guard, args.max_drop_ratio
+    )
 
     allow_rules = load_allow_rules()
     allow_set = set(allow_rules)
@@ -383,6 +441,7 @@ def main() -> None:
 
     # 并发拉取外部规则源
     fetched: dict[int, tuple[str, str]] = {}
+    failed_count = 0
     with ThreadPoolExecutor(max_workers=min(MAX_WORKERS, max(1, len(url_labels)))) as pool:
         futures = {
             pool.submit(fetch_text, url): (idx, url, label)
@@ -395,7 +454,11 @@ def main() -> None:
                 fetched[idx] = (label, text)
                 print(f"Fetched [{label}]: {len(text.splitlines())} lines")
             except Exception as exc:
+                failed_count += 1
                 print(f"Failed [{label}] {url}: {exc}")
+
+    if not fetched and URLS:
+        raise SystemExit("[ABORT] All external rule sources failed to fetch.")
 
     primary_source: dict[tuple[str, str], str] = {}
     all_sources: dict[tuple[str, str], list[str]] = {}
@@ -489,7 +552,7 @@ def main() -> None:
                     active_custom_count += 1
                 custom_output_lines.append(sanitize_single_line(line))
 
-    # 5. 生成纯规则 adti-ad.list 与独立溯源表 rule-sources.txt
+    # 5. 排序外部规则并在写入前执行防静默缩水熔断检查
     sorted_keys = sorted(external_rules.keys())
     external_sorted: list[str] = []
     source_map_lines: list[str] = [
@@ -509,12 +572,24 @@ def main() -> None:
             f"{rule_str}  |  primary={sanitize_single_line(primary)}  |  all={all_joined}"
         )
 
+    prev_external = load_previous_external_count(OUTPUT_FILE)
+    curr_external = len(external_sorted)
+    if guard_enabled and prev_external and prev_external > 0:
+        drop_ratio = (prev_external - curr_external) / prev_external
+        if drop_ratio > max_drop_ratio:
+            raise SystemExit(
+                f"[CIRCUIT BREAKER] External rules dropped {drop_ratio:.1%} "
+                f"({prev_external} -> {curr_external}, limit={max_drop_ratio:.1%}, "
+                f"failed_sources={failed_count}). Aborting before writing {OUTPUT_FILE}."
+            )
+
+    # 6. 生成纯规则 adti-ad.list 与独立溯源表 rule-sources.txt
     header = [
         "# Merged AdBlock Rules for Quantumult X",
         f"# Generated at: {generated_at} | Trigger: {trigger_label}",
         (
             f"# Custom active: {active_custom_count} | Custom dup-commented: {dup_count} "
-            f"| Whitelist removed: {len(allowed_records)} | External unique: {len(external_sorted)} "
+            f"| Whitelist removed: {len(allowed_records)} | External unique: {curr_external} "
             f"| Wildcard fixed: {wildcard_fixed_count} | Collapsed: {len(collapsed_records)}"
         ),
         "",
@@ -539,10 +614,10 @@ def main() -> None:
 
     print(
         f"Done! Trigger: {trigger_label} | Time: {generated_at} | "
-        f"Active custom: {active_custom_count}, "
-        f"Dup-commented: {dup_count}, Whitelist removed: {len(allowed_records)}, "
-        f"External: {len(external_sorted)}, Wildcard fixed: {wildcard_fixed_count}, "
-        f"Collapsed: {len(collapsed_records)}"
+        f"Failed sources: {failed_count}/{len(URLS)} | "
+        f"Active custom: {active_custom_count}, Dup-commented: {dup_count}, "
+        f"Whitelist removed: {len(allowed_records)}, External: {curr_external}, "
+        f"Wildcard fixed: {wildcard_fixed_count}, Collapsed: {len(collapsed_records)}"
     )
 
 
